@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight} from "lucide-react";
 import { useLang } from "./languageProvider";
 
 export default function ContactPage() {

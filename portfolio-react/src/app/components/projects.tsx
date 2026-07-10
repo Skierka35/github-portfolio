@@ -4,156 +4,433 @@ export type FilterTag = "all" | ProjectTag;
 export type Project = {
   id: number;
   slug: string;
+
   title: string;
   titleEn?: string;
+
   description: string;
   descriptionEn?: string;
+
+  scope?: string[];
+  scopeEn?: string[];
+
   thumbnail?: string;
+
   tags: ProjectTag[];
   images: string[];
+
   video?: string;
   link?: string;
+
   featured?: boolean;
   caseStudy?: boolean;
 };
 
-export const TAGS: FilterTag[] = ["all", "branding", "uiux", "other"];
+export const TAGS: FilterTag[] = [
+  "all",
+  "branding",
+  "uiux",
+  "other",
+];
 
-export const TAG_LABELS: Record<FilterTag, { pl: string; en: string }> = {
-  all: { pl: "Wszystko", en: "All" },
-  branding: { pl: "Branding / marketing", en: "Branding / marketing" },
-  uiux: { pl: "UI/UX", en: "UI/UX" },
-  other: { pl: "Pozostałe", en: "Other" },
+export const TAG_LABELS: Record<
+  FilterTag,
+  {
+    pl: string;
+    en: string;
+  }
+> = {
+  all: {
+    pl: "Wszystko",
+    en: "All",
+  },
+  branding: {
+    pl: "Branding / marketing",
+    en: "Branding / marketing",
+  },
+  uiux: {
+    pl: "UI/UX",
+    en: "UI/UX",
+  },
+  other: {
+    pl: "Pozostałe",
+    en: "Other",
+  },
 };
 
 export const PROJECTS: Project[] = [
   {
-  id: 11,
-  slug: "powercharge",
-  title: "PowerCharge",
-  titleEn: "PowerCharge",
-  description: "Koncepcja identyfikacji wizualnej dla marki związanej z ładowaniem pojazdów elektrycznych.",
-  descriptionEn: "A visual identity concept for a brand focused on electric vehicle charging solutions.",
-  thumbnail: "/PowerchargeElectroSoutions.png",
-  images: ["/PowerchargeElectroSoutions.png"],
-  tags: ["branding"],
-  caseStudy: false,
-}, 
-  {
-  id: 10,
-  slug: "nexfuel",
-  title: "NexFuel",
-  titleEn: "NexFuel",
-  description:
-    "Projekt materiałów promocyjnych i identyfikacji wizualnej dla marki związanej z nowoczesnymi rozwiązaniami energetycznymi.",
-  descriptionEn:
-    "A promotional design and visual identity project for a brand focused on modern energy solutions.",
-  thumbnail: "/NexFuel.png",
-  images: ["/NexFuel.png"],
-  video: "/NexFuelVideo.mp4",
-  tags: ["branding"],
-  caseStudy: false,
+    id: 11,
+    slug: "powercharge",
+    title: "PowerCharge",
+    titleEn: "PowerCharge",
+
+    description:
+      "Koncepcja identyfikacji wizualnej dla marki związanej z ładowaniem pojazdów elektrycznych. Projekt miał przedstawić ofertę firmy w czytelny i nowoczesny sposób, zachowując techniczny charakter branży.",
+
+    descriptionEn:
+      "A visual identity concept for a brand focused on electric vehicle charging solutions. The project presents the company’s offer in a clear and modern way while maintaining the technical character of the industry.",
+
+    scope: [
+      "Koncepcja identyfikacji wizualnej",
+      "Projekt materiału reklamowego",
+      "Dobór kolorystyki i typografii",
+      "Przygotowanie kompozycji promocyjnej",
+    ],
+
+    scopeEn: [
+      "Visual identity concept",
+      "Advertising material design",
+      "Color palette and typography selection",
+      "Promotional composition",
+    ],
+
+    thumbnail: "/PowerchargeElectroSoutions.png",
+    images: ["/PowerchargeElectroSoutions.png"],
+    tags: ["branding"],
+    caseStudy: false,
   },
+
+  {
+    id: 10,
+    slug: "nexfuel",
+    title: "NexFuel",
+    titleEn: "NexFuel",
+
+    description:
+      "Projekt materiałów promocyjnych i identyfikacji wizualnej dla marki związanej z nowoczesnymi rozwiązaniami energetycznymi.",
+
+    descriptionEn:
+      "A promotional design and visual identity project for a brand focused on modern energy solutions.",
+
+    scope: [
+      "Identyfikacja wizualna",
+      "Materiały promocyjne",
+      "Projekt ikon",
+      "Animacja reklamowa",
+    ],
+
+    scopeEn: [
+      "Visual identity",
+      "Promotional materials",
+      "Icon design",
+      "Advertising animation",
+    ],
+
+    thumbnail: "/NexFuel.png",
+    images: ["/NexFuel.png"],
+    video: "/NexFuelVideo.mp4",
+    tags: ["branding"],
+    caseStudy: false,
+  },
+
   {
     id: 9,
     slug: "mollerspa",
     title: "MollerSpa",
     titleEn: "MollerSpa",
-    description: "Projekt wizualny marki kosmetyków premium. Marka MollerSpa zawiera szereg produktów zapachowych, do pielęgnacji ciała.",
-    descriptionEn: "Visual design for a premium cosmetics brand. The MollerSpa brand includes a range of fragranced body care products.",
-    images: ["/Mollerspa-1.png","/Mollerspa-2.png","/Mollerspa-3.png"],
+
+    description:
+      "Projekt wizualny marki kosmetyków premium. Marka MollerSpa zawiera szereg produktów zapachowych i produktów do pielęgnacji ciała.",
+
+    descriptionEn:
+      "Visual design for a premium cosmetics brand. MollerSpa includes a range of fragranced body care products.",
+
+    scope: [
+      "Koncepcja marki",
+      "Projekt opakowań",
+      "Wizualizacje produktów",
+      "Dobór kolorystyki",
+    ],
+
+    scopeEn: [
+      "Brand concept",
+      "Packaging design",
+      "Product visualizations",
+      "Color palette selection",
+    ],
+
+    images: [
+      "/Mollerspa-1.png",
+      "/Mollerspa-2.png",
+      "/Mollerspa-3.png",
+    ],
+
     tags: ["branding"],
     caseStudy: false,
   },
+
   {
     id: 8,
     slug: "glimmerstone",
     title: "Glimmerstone",
     titleEn: "Glimmerstone",
-    description: "Projekt wizualny marki uniwersalnej. Marka glimmerstone zawiera szereg produktów codziennego użytku.",
-    descriptionEn: "A visual design for a universal brand, the Glimmerstone brand encompasses a range of everyday products.",
-    images: ["/Glimmerstone1.png","/Glimmerstone2.png","/Glimmerstone3.png"],
+
+    description:
+      "Projekt wizualny marki obejmującej serię produktów codziennego użytku.",
+
+    descriptionEn:
+      "A visual design for a brand offering a range of everyday products.",
+
+    scope: [
+      "Koncepcja identyfikacji wizualnej",
+      "Projekt opakowań",
+      "Wizualizacje produktów",
+      "Materiały promocyjne",
+    ],
+
+    scopeEn: [
+      "Visual identity concept",
+      "Packaging design",
+      "Product visualizations",
+      "Promotional materials",
+    ],
+
+    images: [
+      "/Glimmerstone1.png",
+      "/Glimmerstone2.png",
+      "/Glimmerstone3.png",
+    ],
+
     tags: ["branding"],
     caseStudy: false,
   },
-    {
+
+  {
     id: 7,
-    slug: "nexfuel",
+    slug: "nexfuel-invitation",
     title: "Zaproszenie NexFuel",
-    titleEn: "Invitation card NexFuel",
-    description: "Projekt zaproszenia na targi, dla klientów marki NexFuel.",
-    descriptionEn: "Team project: an app for tracking expenses and group settlements (frontend + feature planning).",
-    images: ["/NexFuel.png", "/NexFuel2.png", "/NexFuel3.png"],
+    titleEn: "NexFuel Invitation",
+
+    description:
+      "Projekt zaproszenia na targi przygotowany dla klientów marki NexFuel.",
+
+    descriptionEn:
+      "A trade fair invitation designed for NexFuel customers.",
+
+    scope: [
+      "Projekt zaproszenia",
+      "Układ treści",
+      "Dopasowanie do identyfikacji marki",
+      "Przygotowanie materiału promocyjnego",
+    ],
+
+    scopeEn: [
+      "Invitation design",
+      "Content layout",
+      "Brand identity consistency",
+      "Promotional material preparation",
+    ],
+
+    images: [
+      "/NexFuel.png",
+      "/NexFuel2.png",
+      "/NexFuel3.png",
+    ],
+
     tags: ["branding"],
     caseStudy: false,
   },
+
   {
     id: 6,
     slug: "taotao",
     title: "TaoTaoTea",
-    description: "Koncepcja identyfikacji wizualnej marki herbat.",
-    descriptionEn: "Brand identity concept for a tea brand.",
-    images: ["/mockup1.PNG", "/mockup2.PNG", "/mockup3.PNG"],
+    titleEn: "TaoTaoTea",
+
+    description:
+      "Koncepcja identyfikacji wizualnej marki herbat.",
+
+    descriptionEn:
+      "A visual identity concept for a tea brand.",
+
+    scope: [
+      "Koncepcja marki",
+      "Projekt opakowań",
+      "Dobór kolorystyki",
+      "Materiały promocyjne",
+    ],
+
+    scopeEn: [
+      "Brand concept",
+      "Packaging design",
+      "Color palette selection",
+      "Promotional materials",
+    ],
+
+    images: [
+      "/mockup1.PNG",
+      "/mockup2.PNG",
+      "/mockup3.PNG",
+    ],
+
     link: "https://portfolio-preview-skierka.netlify.app/projects/taotao",
     tags: ["branding"],
     caseStudy: true,
   },
+
   {
     id: 5,
     slug: "fluo",
     title: "Napoje Fluo",
     titleEn: "Fluo Drinks",
-    description: "Spot reklamowy wykonany w Canvie — etykieta + animacja promująca nowy smak napoju.",
-    descriptionEn: "A short ad made in Canva — label design + animation promoting a new drink flavor.",
+
+    description:
+      "Spot reklamowy wykonany w Canvie. Projekt obejmował etykietę produktu oraz krótką animację promującą nowy smak napoju.",
+
+    descriptionEn:
+      "A short advertisement created in Canva. The project included a product label and an animation promoting a new drink flavor.",
+
+    scope: [
+      "Projekt etykiety",
+      "Animacja reklamowa",
+      "Kompozycja materiału promocyjnego",
+      "Dobór kolorystyki",
+    ],
+
+    scopeEn: [
+      "Label design",
+      "Advertising animation",
+      "Promotional composition",
+      "Color palette selection",
+    ],
+
     video: "/fluoMP4.mp4",
     link: "https://portfolio-preview-skierka.netlify.app/projects/fluodrinks",
+
     tags: ["branding"],
-    images: ["/fluo1.png", "/fluo2.png", "/fluo3.png"],
+
+    images: [
+      "/fluo1.png",
+      "/fluo2.png",
+      "/fluo3.png",
+    ],
+
     caseStudy: true,
   },
+
   {
     id: 4,
     slug: "scarymovienight",
     title: "Scary Movie Night",
     titleEn: "Scary Movie Night",
-    description: "Krótka reklama wydarzenia kulturalnego — dynamiczna animacja wykonana w Canvie.",
-    descriptionEn: "A short promo for a cultural event — dynamic animation made in Canva.",
+
+    description:
+      "Krótka reklama wydarzenia kulturalnego. Dynamiczna animacja została wykonana w Canvie.",
+
+    descriptionEn:
+      "A short advertisement for a cultural event. The dynamic animation was created in Canva.",
+
+    scope: [
+      "Koncepcja reklamy",
+      "Animacja",
+      "Dobór typografii",
+      "Kompozycja wizualna",
+    ],
+
+    scopeEn: [
+      "Advertising concept",
+      "Animation",
+      "Typography selection",
+      "Visual composition",
+    ],
+
     video: "/ScaryMovieNight.mp4",
     tags: ["branding"],
-    images: []
+    images: [],
+    caseStudy: false,
   },
+
   {
     id: 3,
     slug: "districtheatingnetwork",
     title: "Sieć Ciepłownicza",
     titleEn: "District Heating Network",
-    description: "Seria slajdów w Figmie wyjaśniających działanie sieci ciepłowniczej w stylu izometrycznym.",
-    descriptionEn: "A set of Figma slides explaining how a district heating network works in an isometric style.",
+
+    description:
+      "Seria slajdów przygotowanych w Figmie, wyjaśniających działanie sieci ciepłowniczej za pomocą ilustracji izometrycznych.",
+
+    descriptionEn:
+      "A set of Figma slides explaining how a district heating network works using isometric illustrations.",
+
+    scope: [
+      "Ilustracje izometryczne",
+      "Projekt slajdów",
+      "Wizualizacja procesu",
+      "Układ informacji",
+    ],
+
+    scopeEn: [
+      "Isometric illustrations",
+      "Slide design",
+      "Process visualization",
+      "Information layout",
+    ],
+
     images: ["/ciepłownictwo.JPG"],
     tags: ["branding", "other"],
     caseStudy: false,
   },
+
   {
     id: 2,
     slug: "paws-and-claws",
     title: "Paws&Claws",
     titleEn: "Paws&Claws",
-    description: "Projekt UX/UI w Figmie — przyjazny interfejs strony usługowej dla właścicieli zwierząt.",
-    descriptionEn: "A UX/UI project in Figma — a friendly service website interface for pet owners.",
+
+    description:
+      "Projekt UX/UI w Figmie przedstawiający przyjazny interfejs strony usługowej dla właścicieli zwierząt.",
+
+    descriptionEn:
+      "A UX/UI project created in Figma, presenting a friendly service website interface for pet owners.",
+
+    scope: [
+      "Projekt interfejsu",
+      "Makiety strony",
+      "Hierarchia informacji",
+      "Projekt komponentów",
+    ],
+
+    scopeEn: [
+      "Interface design",
+      "Website wireframes",
+      "Information hierarchy",
+      "Component design",
+    ],
+
     images: ["/paws&claws.png"],
     tags: ["uiux"],
     caseStudy: false,
   },
+
   {
     id: 1,
     slug: "cozy-bedroom",
     title: "Cozy Bedroom",
     titleEn: "Cozy Bedroom",
-    description: "Izometryczny render w Blenderze — przytulna scena 3D.",
-    descriptionEn: "An isometric Blender render — a cozy 3D scene.",
+
+    description:
+      "Izometryczny render wykonany w Blenderze, przedstawiający przytulną scenę wnętrza 3D.",
+
+    descriptionEn:
+      "An isometric Blender render presenting a cozy 3D interior scene.",
+
+    scope: [
+      "Modelowanie 3D",
+      "Materiały i tekstury",
+      "Oświetlenie sceny",
+      "Renderowanie",
+    ],
+
+    scopeEn: [
+      "3D modeling",
+      "Materials and textures",
+      "Scene lighting",
+      "Rendering",
+    ],
+
     images: ["/RenderResult.png"],
     tags: ["other"],
     caseStudy: false,
   },
-   
 ];

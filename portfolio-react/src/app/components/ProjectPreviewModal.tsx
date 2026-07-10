@@ -4,10 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import {
-  TAG_LABELS,
-  type Project,
-} from "../components/projects";
+import { TAG_LABELS, type Project } from "../components/projects";
 
 type Lang = "pl" | "en";
 
@@ -18,6 +15,10 @@ function getProjectContent(project: Project, lang: Lang) {
       lang === "en"
         ? project.descriptionEn ?? project.description
         : project.description,
+    scope:
+      lang === "en"
+        ? project.scopeEn ?? project.scope ?? []
+        : project.scope ?? [],
   };
 }
 
@@ -30,8 +31,9 @@ export default function ProjectPreviewModal({
   lang: Lang;
   onClose: () => void;
 }) {
-  const { title, description } = getProjectContent(project, lang);
-  const images = project.images;
+  const { title, description, scope } = getProjectContent(project, lang);
+
+  const images = project.images ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -41,29 +43,54 @@ export default function ProjectPreviewModal({
   const hasMultipleImages = images.length > 1 && !project.video;
 
   const goToPrevImage = () => {
+    if (images.length === 0) return;
+
     setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
   const goToNextImage = () => {
+    if (images.length === 0) return;
+
     setActiveIndex((prev) => (prev + 1) % images.length);
   };
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
 
       if (!project.video && images.length > 1) {
-        if (e.key === "ArrowLeft") goToPrevImage();
-        if (e.key === "ArrowRight") goToNextImage();
+        if (event.key === "ArrowLeft") {
+          goToPrevImage();
+        }
+
+        if (event.key === "ArrowRight") {
+          goToNextImage();
+        }
       }
     };
 
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+    };
   }, [images.length, project.video, onClose]);
 
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
   const activeImage = images[activeIndex];
-  const showDescription = Boolean(project.caseStudy || project.link);
+
+  const showDescription = Boolean(description?.trim());
+  const showScope = scope.length > 0;
   const showActions = Boolean(project.caseStudy || project.link);
 
   return (
@@ -72,10 +99,11 @@ export default function ProjectPreviewModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={`project-modal-title-${project.id}`}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative grid max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-black/10 bg-white lg:grid-cols-[1.2fr_0.8fr]"
+        onClick={(event) => event.stopPropagation()}
+        className="relative grid max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl lg:grid-cols-[1.2fr_0.8fr]"
       >
         <div className="min-h-[320px] border-b border-black/10 lg:min-h-0 lg:border-b-0 lg:border-r">
           <div className="relative h-[46vh] max-h-[520px] w-full bg-black/5 lg:h-[90vh] lg:max-h-none">
@@ -84,7 +112,11 @@ export default function ProjectPreviewModal({
                 <button
                   type="button"
                   onClick={goToPrevImage}
-                  aria-label={lang === "pl" ? "Poprzednie zdjęcie" : "Previous image"}
+                  aria-label={
+                    lang === "pl"
+                      ? "Poprzednie zdjęcie"
+                      : "Previous image"
+                  }
                   className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-slate-900 shadow-md backdrop-blur transition hover:bg-white md:flex"
                 >
                   <ChevronLeft size={20} />
@@ -93,7 +125,9 @@ export default function ProjectPreviewModal({
                 <button
                   type="button"
                   onClick={goToNextImage}
-                  aria-label={lang === "pl" ? "Następne zdjęcie" : "Next image"}
+                  aria-label={
+                    lang === "pl" ? "Następne zdjęcie" : "Next image"
+                  }
                   className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-slate-900 shadow-md backdrop-blur transition hover:bg-white md:flex"
                 >
                   <ChevronRight size={20} />
@@ -106,6 +140,7 @@ export default function ProjectPreviewModal({
                 src={project.video}
                 controls
                 autoPlay
+                playsInline
                 className="h-full w-full object-contain"
               />
             ) : activeImage ? (
@@ -131,25 +166,27 @@ export default function ProjectPreviewModal({
               </div>
 
               <div className="flex gap-3 overflow-x-auto pb-2">
-                {images.map((src, idx) => {
-                  const isActive = idx === activeIndex;
+                {images.map((src, index) => {
+                  const isActive = index === activeIndex;
 
                   return (
                     <button
-                      key={`${src}-${idx}`}
+                      key={`${src}-${index}`}
                       type="button"
-                      onClick={() => setActiveIndex(idx)}
+                      onClick={() => setActiveIndex(index)}
                       className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border transition ${
                         isActive
                           ? "border-black/40 ring-2 ring-black/10"
                           : "border-black/10 hover:border-black/25"
                       }`}
-                      aria-label={`${lang === "pl" ? "Podgląd" : "Preview"} ${idx + 1}`}
+                      aria-label={`${
+                        lang === "pl" ? "Podgląd" : "Preview"
+                      } ${index + 1}`}
                       aria-pressed={isActive}
                     >
                       <Image
                         src={src}
-                        alt={`${title} ${idx + 1}`}
+                        alt={`${title} ${index + 1}`}
                         fill
                         sizes="96px"
                         className="object-cover"
@@ -164,7 +201,12 @@ export default function ProjectPreviewModal({
 
         <aside className="max-h-[90vh] overflow-y-auto p-6 lg:p-8">
           <div className="flex items-start justify-between gap-4">
-            <h3 className="text-2xl font-semibold text-slate-900">{title}</h3>
+            <h3
+              id={`project-modal-title-${project.id}`}
+              className="text-2xl font-semibold text-slate-900"
+            >
+              {title}
+            </h3>
 
             <button
               type="button"
@@ -175,43 +217,68 @@ export default function ProjectPreviewModal({
             </button>
           </div>
 
-          {showDescription && (
-            <p className="mt-4 leading-relaxed text-slate-600">{description}</p>
-          )}
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-lg border border-black/10 bg-black/5 px-3 py-1 text-xs text-slate-700"
-              >
-                {TAG_LABELS[tag][lang]}
-              </span>
-            ))}
-          </div>
-
-          {showActions && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.caseStudy && (
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="inline-block rounded-lg bg-black px-5 py-3 font-medium text-white transition hover:bg-black/90"
+          {project.tags.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg border border-black/10 bg-black/5 px-3 py-1 text-xs text-slate-700"
                 >
-                  {lang === "pl" ? "Zobacz opis projektu" : "View case study"}
-                </Link>
-              )}
-
-              {project.link && (
-                <Link
-                  href={project.link}
-                  target="_blank"
-                  className="inline-block rounded-lg border border-black/15 px-5 py-3 font-medium text-slate-900 transition hover:border-black/30"
-                >
-                  {lang === "pl" ? "Link zewnętrzny" : "External link"}
-                </Link>
-              )}
+                  {TAG_LABELS[tag][lang]}
+                </span>
+              ))}
             </div>
           )}
+
+          {showDescription && (
+            <p className="mt-5 whitespace-pre-line leading-relaxed text-slate-600">
+              {description}
+            </p>
+          )}
+
+          {showScope && (
+            <div className="mt-8 border-t border-black/10 pt-6">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+                {lang === "pl" ? "Zakres projektu" : "Project scope"}
+              </p>
+
+              <ul className="space-y-3 text-sm leading-relaxed text-slate-600">
+                {scope.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[2px] text-teal-700"
+                    >
+                      •
+                    </span>
+
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {showActions && (
+          <div className="mt-8">
+            <Link
+              href={
+                project.caseStudy
+                  ? `/projects/${project.slug}`
+                  : project.link ?? "#"
+              }
+              target={!project.caseStudy && project.link ? "_blank" : undefined}
+              rel={
+                !project.caseStudy && project.link
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              className="inline-block rounded-lg bg-black px-5 py-3 font-medium text-white transition hover:bg-black/90"
+            >
+              {lang === "pl" ? "Zobacz projekt" : "View project"}
+            </Link>
+          </div>
+        )}
         </aside>
       </div>
     </div>

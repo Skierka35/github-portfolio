@@ -60,6 +60,38 @@ export const TAG_LABELS: Record<
 
 export const PROJECTS: Project[] = [
   {
+    id: 12,
+    slug: "GoalBallChampion",
+    title: "GoalBallChampion",
+    titleEn: "GoalBallChampion",
+
+    description:
+      "Projekt powstał pierwotnie jako zadanie rekrutacyjne. W wersji portfolio identyfikacja wizualna została zastąpiona fikcyjną marką.",
+
+    descriptionEn:
+      "Social Media Sports Campaign – Concept Project",
+
+    scope: [
+      "Koncepcja identyfikacji wizualnej",
+      "Projekt materiału reklamowego",
+      "Dobór kolorystyki i typografii",
+      "Przygotowanie kompozycji promocyjnej",
+    ],
+
+    scopeEn: [
+      "Visual identity concept",
+      "Advertising material design",
+      "Color palette and typography selection",
+      "Promotional composition",
+    ],
+
+    thumbnail: "/LegendaBoiska.png",
+    images: ["/LegendaBoiska.png"],
+    tags: ["branding"],
+    caseStudy: false,
+  },
+  
+  {
     id: 11,
     slug: "powercharge",
     title: "PowerCharge",
@@ -222,11 +254,7 @@ export const PROJECTS: Project[] = [
       "Promotional material preparation",
     ],
 
-    images: [
-      "/NexFuel.png",
-      "/NexFuel2.png",
-      "/NexFuel3.png",
-    ],
+    images: ["/ZaproszenieNexFuel.png"],
 
     tags: ["branding"],
     caseStudy: false,
@@ -259,9 +287,9 @@ export const PROJECTS: Project[] = [
     ],
 
     images: [
-      "/mockup1.PNG",
-      "/mockup2.PNG",
-      "/mockup3.PNG",
+      "/mockup1.png",
+      "/mockup2.png",
+      "/mockup3.png",
     ],
 
     link: "https://portfolio-preview-skierka.netlify.app/projects/taotao",
@@ -295,15 +323,15 @@ export const PROJECTS: Project[] = [
       "Color palette selection",
     ],
 
-    video: "/fluoMP4.mp4",
+    video: "/FluoMP4.mp4",
     link: "https://portfolio-preview-skierka.netlify.app/projects/fluodrinks",
 
     tags: ["branding"],
 
     images: [
-      "/fluo1.png",
-      "/fluo2.png",
-      "/fluo3.png",
+      "/party-blue-berries.png",
+      "/refreshing-cytrus.png",
+      "/juicy-peaches.png",
     ],
 
     caseStudy: true,
@@ -398,7 +426,7 @@ export const PROJECTS: Project[] = [
       "Component design",
     ],
 
-    images: ["/paws&claws.png"],
+    images: ["/paws&claws.png","/UI.png"],
     tags: ["uiux"],
     caseStudy: false,
   },

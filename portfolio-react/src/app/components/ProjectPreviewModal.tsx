@@ -140,9 +140,9 @@ export default function ProjectPreviewModal({
       aria-modal="true"
       aria-labelledby={`project-modal-title-${project.id}`}
     >
-      <div className="relative grid max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="relative grid max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-black/10 bg-white shadow-2xl lg:max-h-[90vh] lg:grid-cols-[1.2fr_0.8fr] lg:overflow-hidden">
         <section className="min-h-[320px] border-b border-black/10 lg:min-h-0 lg:border-b-0 lg:border-r">
-          <div className="relative h-[46vh] max-h-[520px] w-full bg-black/5 lg:h-[90vh] lg:max-h-none">
+          <div className="relative h-[38vh] min-h-[260px] max-h-[440px] w-full bg-black/5 sm:h-[44vh] lg:h-[90vh] lg:max-h-none">
             {hasMultipleImages && (
               <>
                 <button
@@ -242,7 +242,7 @@ export default function ProjectPreviewModal({
           )}
         </section>
 
-        <aside className="max-h-[90vh] overflow-y-auto p-6 lg:p-8">
+        <aside className="p-5 sm:p-6 lg:max-h-[90vh] lg:overflow-y-auto lg:p-8">
           <div className="flex items-start justify-between gap-4">
             <h3
               id={`project-modal-title-${project.id}`}

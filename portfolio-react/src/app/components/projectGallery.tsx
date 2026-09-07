@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import {
   PROJECTS,
   TAGS,
   TAG_LABELS,
   type Project,
   type FilterTag,
-} from "../components/projects";
-import { useLang } from "../components/languageProvider";
+} from "./projects";
+import { useLang } from "./languageProvider";
 import ProjectPreviewModal from "./ProjectPreviewModal";
 
 type Lang = "pl" | "en";
@@ -37,16 +37,12 @@ function ProjectCard({
 }) {
   const { title, description } = getProjectContent(project, lang);
   const cover = project.thumbnail ?? project.images[0] ?? null;
-  const hasAction = Boolean(project.caseStudy || project.link);
+  const category = project.tags[0] ? TAG_LABELS[project.tags[0]][lang] : "";
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-black/10 bg-white transition hover:shadow-lg">
-      <button
-        type="button"
-        onClick={onOpen}
-        className="group block w-full text-left"
-      >
-        <div className="h-64 overflow-hidden bg-black/5 md:h-72">
+    <article className="group min-w-0">
+      <button type="button" onClick={onOpen} className="block w-full text-left">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-slate-100">
           {project.video ? (
             <video
               src={project.video}
@@ -56,53 +52,38 @@ function ProjectCard({
               autoPlay
               playsInline
               preload="metadata"
-              className="h-full w-full object-cover transition group-hover:brightness-110"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
             />
           ) : cover ? (
             <Image
               src={cover}
               alt={title}
-              width={1200}
-              height={800}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              fill
+              sizes="(min-width: 1024px) 48vw, 100vw"
+              className="object-cover transition duration-500 group-hover:scale-[1.025]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-slate-500">
+            <div className="flex h-full items-center justify-center text-sm text-slate-400">
               {lang === "pl" ? "Brak podglądu" : "No preview"}
             </div>
           )}
+          <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-black opacity-0 shadow-sm backdrop-blur transition group-hover:opacity-100">
+            <ArrowUpRight size={17} />
+          </span>
         </div>
 
-        <div className="p-6">
-          <h3 className="mb-2 text-xl font-semibold text-slate-900 md:text-2xl">
+        <div className="pt-4">
+          <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.24em] text-[#006970]">
+            {category}
+          </p>
+          <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] text-black sm:text-3xl">
             {title}
-          </h3>
-
-          <p className="line-clamp-4 text-sm leading-relaxed text-slate-600">
+          </h2>
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
             {description}
           </p>
         </div>
       </button>
-
-      <div className="px-6 pb-6">
-        {project.link ? (
-          <Link
-            href={project.link}
-            target="_blank"
-            className="inline-block rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-black/90"
-          >
-            {lang === "pl" ? "Zobacz projekt" : "View project"}
-          </Link>
-        ) : hasAction ? (
-          <span className="text-sm italic text-slate-500">
-            {lang === "pl" ? "Kliknij, aby otworzyć" : "Click to open"}
-          </span>
-        ) : (
-          <span className="text-sm italic text-slate-500">
-            {lang === "pl" ? "Kliknij, aby powiększyć" : "Click to enlarge"}
-          </span>
-        )}
-      </div>
     </article>
   );
 }
@@ -110,23 +91,14 @@ function ProjectCard({
 export default function Portfolio() {
   const { lang } = useLang();
   const searchParams = useSearchParams();
-
   const [activeTag, setActiveTag] = useState<FilterTag>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const tagFromUrl = searchParams.get("tag") as FilterTag | null;
-
     if (tagFromUrl && TAGS.includes(tagFromUrl)) {
       setActiveTag(tagFromUrl);
-
-      setTimeout(() => {
-        gridRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 80);
     }
   }, [searchParams]);
 
@@ -135,34 +107,38 @@ export default function Portfolio() {
     return PROJECTS.filter((project) => project.tags.includes(activeTag));
   }, [activeTag]);
 
-  const heading =
-    lang === "pl" ? "Projekty marketingowe" : "Marketing projects";
+  const heading = lang === "pl" ? "Wszystkie projekty" : "All projects";
   const subtitle =
     lang === "pl"
-      ? "Branding, kampanie, materiały do social mediów i inne realizacje."
-      : "Branding, campaigns, social assets and more.";
+      ? "Pełniejsze archiwum realizacji. Użyj filtrów, jeśli szukasz konkretnego rodzaju pracy."
+      : "A broader archive of my work. Use the filters to browse a specific area.";
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20">
-      <h1 className="mb-4 text-center text-4xl font-semibold text-slate-900">
-        {heading}
-      </h1>
+    <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <div className="max-w-3xl">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.32em] text-[#006970]">
+          Portfolio
+        </p>
+        <h1 className="mt-3 text-4xl font-black tracking-[-0.045em] text-black sm:text-6xl">
+          {heading}
+        </h1>
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+          {subtitle}
+        </p>
+      </div>
 
-      <p className="mb-10 text-center text-slate-600">{subtitle}</p>
-
-      <div className="mb-12 flex flex-wrap justify-center gap-3">
+      <div className="mt-8 flex flex-wrap gap-2 sm:mt-10">
         {TAGS.map((tagId) => {
           const isActive = activeTag === tagId;
-
           return (
             <button
               key={tagId}
               type="button"
               onClick={() => setActiveTag(tagId)}
-              className={`rounded-xl border px-5 py-2 transition ${
+              className={`rounded-full border px-4 py-2 text-sm transition ${
                 isActive
-                  ? "border-black/20 bg-black text-white"
-                  : "border-black/10 bg-white text-slate-700 hover:border-black/20"
+                  ? "border-black bg-black text-white"
+                  : "border-black/10 bg-white text-slate-700 hover:border-[#006970] hover:text-[#006970]"
               }`}
             >
               {TAG_LABELS[tagId][lang]}
@@ -171,7 +147,10 @@ export default function Portfolio() {
         })}
       </div>
 
-      <div ref={gridRef} className="grid grid-cols-1 gap-10 md:grid-cols-2">
+      <div
+        ref={gridRef}
+        className="mt-10 grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2"
+      >
         {filteredProjects.map((project) => (
           <ProjectCard
             key={project.id}

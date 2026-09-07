@@ -367,7 +367,7 @@ export default function FluoPage() {
             <h3 className="text-xl font-bold mb-6 font-heading underline-glow">Zobacz reklamę Fluo</h3>
             <div className="rounded-2xl overflow-hidden shadow-md mx-auto w-full max-w-3xl ring-1 ring-white/10">
               <video
-                src="/fluoMP4.mp4"
+                src="/FluoMP4.mp4"
                 controls
                 preload="metadata"
                 className="block w-full h-auto"

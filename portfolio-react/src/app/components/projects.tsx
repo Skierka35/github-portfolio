@@ -59,6 +59,48 @@ export const TAG_LABELS: Record<
 };
 
 export const PROJECTS: Project[] = [
+  
+{
+  id: 13,
+  slug: "StruvoriaFlux",
+  title: "Struvoria | FLUX",
+  titleEn: "Struvoria | FLUX",
+
+  description:
+    "Autorski projekt materiałów reklamowych dla fikcyjnej marki Struvoria, obejmujący broszurę produktową oraz post promocyjny na Instagram. Projekt powstał pierwotnie jako zadanie rekrutacyjne, a następnie został zaadaptowany do portfolio poprzez opracowanie nowego brandingu i wizualizacji produktów. Celem było stworzenie spójnej, nowoczesnej komunikacji wizualnej dla branży budowlanej. Przedstawione parametry produktów mają charakter poglądowy.",
+
+  descriptionEn:
+    "An original advertising design concept for the fictional brand Struvoria, featuring a product brochure and an Instagram promotional post. Originally created as a recruitment assignment, the project was later adapted for portfolio presentation with new branding and product visualizations. The goal was to develop cohesive, modern visual communication for the construction industry. Product specifications are illustrative only.",
+
+  scope: [
+    "Projekt broszury produktowej",
+    "Projekt posta reklamowego na Instagram",
+    "Koncepcja fikcyjnej marki Struvoria",
+    "Kompozycja i hierarchia informacji",
+    "Dobór kolorystyki i typografii",
+    "Opracowanie materiałów promocyjnych",
+  ],
+
+  scopeEn: [
+    "Product brochure design",
+    "Instagram advertising post design",
+    "Fictional brand concept for Struvoria",
+    "Layout and visual hierarchy",
+    "Color palette and typography selection",
+    "Promotional materials design",
+  ],
+
+  thumbnail: "/FluxStruvoria.png",
+  images: [
+    "/FluxStruvoria.png",
+    "/StruvoriaBroszurka.png",
+  ],
+
+  tags: ["branding"],
+  caseStudy: false,
+},
+
+  
   {
     id: 12,
     slug: "GoalBallChampion",

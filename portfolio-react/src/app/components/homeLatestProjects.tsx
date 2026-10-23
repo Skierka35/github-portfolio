@@ -9,12 +9,12 @@ import { useLang } from "./languageProvider";
 import ProjectPreviewModal from "./ProjectPreviewModal";
 
 const FEATURED_SLUGS = [
+  "StruvoriaFlux",
   "powercharge",
   "nexfuel",
   "mollerspa",
   "glimmerstone",
   "fluo",
-  "scarymovienight",
 ];
 
 function getProjectContent(project: Project, lang: "pl" | "en") {

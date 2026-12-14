@@ -36,3 +36,9 @@ body {
   background: #0e1116;
   color: #f2f2f2;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+}

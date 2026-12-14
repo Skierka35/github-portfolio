@@ -1,0 +1,38 @@
+.home-hero-art {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 35px, rgb(255 255 255 / 5%) 35px 36px),
+    linear-gradient(135deg, #151c1c, #243537);
+}
+
+.home-hero-art::before {
+  position: absolute;
+  inset: -35%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 29% 42%, rgb(204 76 57 / 43%) 0%, transparent 36%),
+    radial-gradient(ellipse at 70% 59%, rgb(80 173 167 / 41%) 0%, transparent 36%);
+}
+
+.home-hero-ad,
+.home-hero-brochure {
+  filter: drop-shadow(0 13px 15px rgb(0 0 0 / 43%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-art::before {
+    animation: hero-light-reveal 4.2s ease-out both;
+  }
+
+  @keyframes hero-light-reveal {
+    from {
+      transform: translate(-5%, 4%) scale(0.94);
+      opacity: 0.55;
+    }
+
+    to {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+  }
+}

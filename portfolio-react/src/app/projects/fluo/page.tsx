@@ -3,15 +3,20 @@ import React, { useEffect, useState, useRef } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLang } from "../../components/languageProvider";
+import { projectImage } from "../../components/projectMedia";
 import "./fluo.css"; 
 
 type Flavor = {
   key: string;
   name: string;
+  nameEn?: string;
   slogan: string;
+  sloganEn: string;
   colors: string[];
   img: string;
   description: string;
+  descriptionEn: string;
   accent: string;
 };
 
@@ -29,30 +34,37 @@ const flavors: Flavor[] = [
     key: "party-blue-berries",
     name: "Party Blue Berries",
     slogan: "Jagodowa eksplozja energii",
+    sloganEn: "A burst of berry energy",
     colors: ["#A77BF3", "#7CCFFF", "#FF9CDC"],
     img: "/party-blue-berries.png",
     description:
       "Intensywnie jagodowy smak z lekką nutą malin i słodkiej energii. Idealny na wieczorne spotkania lub kreatywne poranki.",
+    descriptionEn: "A bold berry flavor with a note of raspberry. Made for evening gatherings or creative mornings.",
     accent: "#7CCFFF",
   },
   {
     key: "refreshing-cytrus",
     name: "Orzeźwiający Cytrus",
+    nameEn: "Refreshing Citrus",
     slogan: "Cytrusowa fala mocy",
+    sloganEn: "A wave of citrus freshness",
     colors: ["#F9E65C", "#C8E46C", "#FFB347"],
     img: "/refreshing-cytrus.png",
     description:
       "Lekki, rześki smak cytrusów, który orzeźwia i dodaje energii. Idealny do pracy, nauki i letnich dni.",
+    descriptionEn: "A light, crisp citrus flavor for a refreshing break during work, study or a summer day.",
     accent: "#F9E65C",
   },
   {
     key: "juicy-peaches",
     name: "Juicy Peaches",
     slogan: "Soczysta chwila",
+    sloganEn: "A juicy moment",
     colors: ["#FFB6A3", "#FFC9C9", "#FFF0E1"],
     img: "/juicy-peaches.png",
     description:
       "Słodki i aromatyczny smak brzoskwini, który kojarzy się z wakacjami i spokojem. Idealny na chwilę relaksu.",
+    descriptionEn: "A sweet, fragrant peach flavor that brings a little summer to a quiet break.",
     accent: "#FFB6A3",
   },
 ];
@@ -79,11 +91,14 @@ function SectionConnector() {
 }
 
 export default function FluoPage() {
+  const { lang } = useLang();
+  const tr = (pl: string, en: string) => lang === "en" ? en : pl;
   const [activeFlavor, setActiveFlavor] = useState<Flavor | null>(null);
   const flavorsRef = useRef<HTMLDivElement>(null!);
   const videoRef = useRef<HTMLDivElement>(null!);
 
     useEffect(() => {
+        if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
         const glow = document.createElement("div");
         glow.className = "cursor-glow";
         document.body.appendChild(glow);
@@ -91,7 +106,10 @@ export default function FluoPage() {
           glow.style.transform = `translate(${e.clientX - 90}px, ${e.clientY - 90}px)`;
         };
         window.addEventListener("mousemove", move);
-        return () => window.removeEventListener("mousemove", move);
+        return () => {
+          window.removeEventListener("mousemove", move);
+          glow.remove();
+        };
       }, []);
 
         useEffect(() => {
@@ -107,7 +125,7 @@ export default function FluoPage() {
 <>
       <Head>
         <title>Fluo — Color your Energy</title>
-        <meta name="description" content="Fluo — napój pełen koloru i smaku" />
+        <meta name="description" content={tr("Fluo — napój pełen koloru i smaku", "Fluo — a colorful soft drink concept")} />
       </Head>
 
       <div className="min-h-screen bg-[#0A0B1A] text-[#F5F5F5] font-body">
@@ -124,7 +142,7 @@ export default function FluoPage() {
           <div className="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-28 text-center">
             <Image
               src="/fluo-logo.png"
-              alt="Logo marki Fluo"
+              alt={tr("Logo marki Fluo", "Fluo logo")}
               width={220}
               height={220}
               priority
@@ -134,8 +152,7 @@ export default function FluoPage() {
               Taste the Color
             </h1>
             <p className="mt-4 text-[#F5F5F5] max-w-2xl mx-auto bg-black/30 p-3 rounded-lg leading-relaxed">
-              Fluo to zabawa kolorami i smakami. Każdy wariant to inny nastrój — od
-              jagodowej eksplozji po cytrusową świeżość i słodką brzoskwinię.
+              {tr("Fluo to zabawa kolorami i smakami. Każdy wariant to inny nastrój — od jagodowej eksplozji po cytrusową świeżość i słodką brzoskwinię.", "Fluo plays with color and flavor. Each variant has a different mood, from a burst of berries to refreshing citrus and sweet peach.")}
             </p>
             <div className="mt-10 flex gap-3 flex-wrap justify-center">
               <motion.button
@@ -147,7 +164,7 @@ export default function FluoPage() {
                           hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#FFE873]/40 hover:bg-[#FFD84A] 
                           transition btn-shine"
               >
-                Poznaj nasze smaki
+                {tr("Poznaj nasze smaki", "Explore the flavors")}
               </motion.button>
 
               <motion.button
@@ -159,7 +176,7 @@ export default function FluoPage() {
                           hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#FFB6A3]/40 hover:bg-[#FF9FA3] 
                           transition btn-shine"
               >
-                Zobacz reklamę
+                {tr("Zobacz reklamę", "Watch the ad")}
               </motion.button>
             </div>
 
@@ -169,21 +186,15 @@ export default function FluoPage() {
 
         {/* ABOUT */}
         <motion.section {...fadeIn} className="max-w-6xl mx-auto px-6 py-24">
-          <h2 className="text-3xl font-bold mb-10 text-center underline-glow">Marka Fluo</h2>
+          <h2 className="text-3xl font-bold mb-10 text-center underline-glow">{tr("Marka Fluo", "About Fluo")}</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-[#B0B3C3] leading-relaxed text-justify">
-                Marka Fluo stawia na energię, zabawę i odważną identyfikację. 
-                Minimalistyczne puszki z wyrazistymi kolorami komunikują nastrój i emocje bez zbędnego szumu. 
-                Każdy wariant powstał z myślą o innej sytuacji – porannym pobudzeniu, popołudniowej inspiracji 
-                lub wieczornym relaksie. Fluo to nie tylko napój – to styl życia, który łączy świeżość, 
-                kolor i pozytywną energię.
+                {tr("Marka Fluo stawia na energię, zabawę i odważną identyfikację. Minimalistyczne puszki z wyrazistymi kolorami komunikują nastrój i emocje bez zbędnego szumu. Każdy wariant powstał z myślą o innej sytuacji – porannym pobudzeniu, popołudniowej inspiracji lub wieczornym relaksie. Fluo to nie tylko napój – to styl życia, który łączy świeżość, kolor i pozytywną energię.", "Fluo pairs energy and playfulness with a bold identity. Minimalist cans use vivid colors to express different moods. Each flavor suits a different moment, from a morning boost to afternoon inspiration or a relaxed evening.")}
               </p>
               <p className="text-[#B0B3C3] leading-relaxed text-justify mt-4">
-                Spójna paleta neonowych barw przyciąga wzrok, a pojemność 350 ml 
-                zapewnia idealną dawkę orzeźwienia i mocy. Fluo inspiruje do bycia odważnym 
-                i radosnym — bez względu na okoliczności.
+                {tr("Spójna paleta neonowych barw przyciąga wzrok, a pojemność 350 ml zapewnia idealną dawkę orzeźwienia i mocy. Fluo inspiruje do bycia odważnym i radosnym — bez względu na okoliczności.", "A coordinated neon palette catches the eye across the range. Each can holds 350 ml.")}
               </p>
             </div>
 
@@ -201,8 +212,8 @@ export default function FluoPage() {
 
               <div className="relative w-full max-w-[480px] aspect-[4/3] drop-shadow-[0_12px_25px_rgba(0,0,0,0.25)]">
                 <Image
-                  src="/hero-mock.png"
-                  alt="Wizualizacja puszek Fluo"
+                  src={projectImage("/hero-mock.png", "preview")}
+                  alt={tr("Wizualizacja puszek Fluo", "Fluo can mockups")}
                   fill
                   className="object-contain"
                 />
@@ -216,20 +227,19 @@ export default function FluoPage() {
 
         {/* MOOD */}
         <motion.section {...fadeIn} className="max-w-5xl mx-auto px-6 py-24 text-center">
-          <h3 className="text-3xl font-bold font-heading mb-4">Każdy kolor to inny nastrój</h3>
+          <h3 className="text-3xl font-bold font-heading mb-4">{tr("Każdy kolor to inny nastrój", "A different mood in every color")}</h3>
 
           <p className="text-[#B0B3C3] max-w-2xl mx-auto leading-relaxed mb-12">
-            Fluo to nie tylko napój — to emocja w puszce. Wybierz smak, którego najbardziej potrzebujesz:
-            Energię jagód, świeżość cytrusów lub słodycz brzoskwini. Ty decydujesz, jaki kolor będzie miał twój dzień!
+            {tr("Fluo to nie tylko napój — to emocja w puszce. Wybierz smak, którego najbardziej potrzebujesz: Energię jagód, świeżość cytrusów lub słodycz brzoskwini. Ty decydujesz, jaki kolor będzie miał twój dzień!", "Pick a flavor to match your mood: lively berries, refreshing citrus or sweet peach.")}
           </p>
-  <div className="flex justify-center gap-16 mb-12">
+  <div className="flex justify-center gap-5 sm:gap-16 mb-12">
     <motion.div
       animate={{ y: [0, -12, 0] }}
       transition={{ repeat: Infinity, duration: 1.5, delay: 0 }}
       className="flex flex-col items-center"
     >
       <span className="text-4xl">🍇</span>
-      <p className="text-sm mt-2">Energia</p>
+      <p className="text-sm mt-2">{tr("Energia", "Energy")}</p>
     </motion.div>
 
     <motion.div
@@ -238,7 +248,7 @@ export default function FluoPage() {
       className="flex flex-col items-center"
     >
       <span className="text-4xl">🍋</span>
-      <p className="text-sm mt-2">Świeżość</p>
+      <p className="text-sm mt-2">{tr("Świeżość", "Freshness")}</p>
     </motion.div>
 
     <motion.div
@@ -247,15 +257,12 @@ export default function FluoPage() {
       className="flex flex-col items-center"
     >
       <span className="text-4xl">🍑</span>
-      <p className="text-sm mt-2">Słodycz</p>
+      <p className="text-sm mt-2">{tr("Słodycz", "Sweetness")}</p>
     </motion.div>
   </div>
 
   <p className="text-[#B0B3C3] max-w-2xl mx-auto leading-relaxed text-justify">
-    Fluo powstało z potrzeby przełamania codzienności. Naszą inspiracją były barwy neonów,
-    muzyka lat 80. i kultura ulicy. Chcieliśmy stworzyć napój, który nie tylko orzeźwia,
-    ale też inspiruje — kolorem, energią i designem.
-    W krótkim czasie Fluo stało się symbolem spontaniczności i nowoczesnego stylu życia.
+    {tr("Fluo powstało z potrzeby przełamania codzienności. Naszą inspiracją były barwy neonów, muzyka lat 80. i kultura ulicy. Chcieliśmy stworzyć napój, który nie tylko orzeźwia, ale też inspiruje — kolorem, energią i designem. W krótkim czasie Fluo stało się symbolem spontaniczności i nowoczesnego stylu życia.", "The design draws on neon colors, 1980s music and street culture. The concept uses color and packaging to make an everyday drink feel playful.")}
   </p>
 </motion.section>
 <SectionConnector />
@@ -265,7 +272,7 @@ export default function FluoPage() {
         <motion.section {...fadeIn} id="flavors" ref={flavorsRef} className="py-24 px-6">
           <div className="max-w-6xl mx-auto">
             <h3 className="text-2xl font-bold text-center mb-12 font-heading underline-glow">
-              Warianty Fluo
+              {tr("Warianty Fluo", "Fluo flavors")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {flavors.map((f, i) => (
@@ -277,7 +284,6 @@ export default function FluoPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15, duration: 0.5, ease: EASE }}
-                  onClick={() => setActiveFlavor(f)}
                 >
                   <div className="absolute inset-0 bg-black/10 mix-blend-soft-light" aria-hidden />
                   <div
@@ -288,12 +294,12 @@ export default function FluoPage() {
                     }}
                   />
                   <div className="relative z-10 flex flex-col items-center">
-                    <h4 className="text-xl font-bold drop-shadow-md">{f.name}</h4>
-                    <p className="mt-1 text-sm opacity-90 drop-shadow-sm">{f.slogan}</p>
+                    <h4 className="text-xl font-bold drop-shadow-md">{tr(f.name, f.nameEn ?? f.name)}</h4>
+                    <p className="mt-1 text-sm opacity-90 drop-shadow-sm">{tr(f.slogan, f.sloganEn)}</p>
                     <div className="mt-6 w-full flex justify-center">
-                      <div className="relative w-[220px] h-[280px]">
+                      <div className="relative w-full max-w-[220px] aspect-[11/14]">
                         <Image
-                          src={f.img}
+                          src={projectImage(f.img, "cover")}
                           alt={`Puszka napoju Fluo — ${f.name}`}
                           fill
                           className="object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,.35)]"
@@ -304,9 +310,10 @@ export default function FluoPage() {
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.3, ease: EASE }}
                       type="button"
+                      onClick={() => setActiveFlavor(f)}
                       className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#FFE873] text-slate-900 px-4 py-2 text-sm font-semibold shadow-sm hover:shadow focus:outline-none focus:ring-4 focus:ring-[#FFE873]/40 hover:bg-[#FFD84A] btn-shine"
                     >
-                      Szczegóły
+                      {tr("Szczegóły", "Details")}
                     </motion.button>
                   </div>
                 </motion.article>
@@ -326,7 +333,7 @@ export default function FluoPage() {
               onClick={() => setActiveFlavor(null)}
             >
               <motion.div
-                className="bg-[#141526] text-[#F5F5F5] rounded-2xl max-w-md w-full p-6 relative shadow-xl"
+                className="max-h-[calc(100dvh-3rem)] overflow-y-auto bg-[#141526] text-[#F5F5F5] rounded-2xl max-w-md w-full p-6 relative shadow-xl"
                 initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.96, opacity: 0 }}
@@ -335,25 +342,26 @@ export default function FluoPage() {
                 <button
                   type="button"
                   onClick={() => setActiveFlavor(null)}
+                  aria-label={tr("Zamknij", "Close")}
                   className="absolute top-3 right-4 text-slate-300 hover:text-white text-xl focus:outline-none focus:ring-4 focus:ring-white/30 rounded"
                 >
                   ✕
                 </button>
                 <div className="text-center">
                   <h4 className="text-xl font-bold mb-2 font-heading text-white">
-                    {activeFlavor.name}
+                    {tr(activeFlavor.name, activeFlavor.nameEn ?? activeFlavor.name)}
                   </h4>
-                  <p className="text-sm text-slate-300 mb-4 italic">{activeFlavor.slogan}</p>
-                  <div className="relative w-52 h-52 mx-auto mb-4">
+                  <p className="text-sm text-slate-300 mb-4 italic">{tr(activeFlavor.slogan, activeFlavor.sloganEn)}</p>
+                  <div className="relative aspect-square w-full max-w-52 mx-auto mb-4">
                     <Image
-                      src={activeFlavor.img}
+                      src={projectImage(activeFlavor.img, "cover")}
                       alt={`Puszka napoju Fluo — ${activeFlavor.name}`}
                       fill
                       className="object-contain"
                     />
                   </div>
                   <p className="text-slate-200 text-sm leading-relaxed max-w-prose mx-auto text-justify">
-                    {activeFlavor.description}
+                    {tr(activeFlavor.description, activeFlavor.descriptionEn)}
                   </p>
                 </div>
               </motion.div>
@@ -369,20 +377,22 @@ export default function FluoPage() {
               <video
                 src="/FluoMP4.mp4"
                 controls
-                preload="metadata"
+                preload="none"
+                playsInline
+                poster={projectImage("/hero-mock.png", "preview")}
                 className="block w-full h-auto"
-                aria-label="Wideo reklamowe marki Fluo"
+                aria-label={tr("Wideo reklamowe marki Fluo", "Fluo video ad")}
               />
             </div>
             <p className="text-xs text-slate-400 mt-8 max-w-prose mx-auto">
-              Projekt testowy marki Fluo.{" "}
+              {tr("Projekt testowy marki Fluo.", "Fluo is a concept project.")}{" "}
               <a
                 href="https://www.canva.com/design/DAGx7mdE0gU/jpoGibq0YsloKK1rhtHnpQ/edit"
                 className="hover:underline text-[#FFB6A3]"
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Podgląd w Canvie
+                {tr("Podgląd w Canvie", "View in Canva")}
               </a>
             </p>
           </div>

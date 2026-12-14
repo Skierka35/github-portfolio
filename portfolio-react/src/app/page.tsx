@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, Linkedin, Mail } from "lucide-react";
 import HomeLatestProjects from "./components/homeLatestProjects";
 import { useLang } from "./components/languageProvider";
+import { projectImage } from "./components/projectMedia";
+import "./home.css";
 
 const TEXT = {
   pl: {
@@ -14,21 +16,21 @@ const TEXT = {
     navAbout: "O mnie",
     navContact: "Kontakt",
     allProjects: "Wszystkie projekty",
-    kicker: "Grafika reklamowa · branding · social media",
-    heroLineOne: "Kreatywne rozwiązania,",
-    heroLineTwo: "które mają cel.",
+    heroLeadIn: "Projektuję opakowania",
+    heroAccent: "i grafikę reklamową.",
     heroLead:
-      "Projektuję materiały wizualne dla marek, łącząc reklamowe podejście z ilustracyjnym wyczuciem koloru i kompozycji.",
-    viewProjects: "Zobacz projekty",
-    contact: "Kontakt",
-    selectedLabel: "Portfolio",
+      "Łączę ilustrację, typografię i skład. Tworzę etykiety, broszury produktowe oraz materiały do social mediów.",
+    viewStruvoria: "Zobacz projekt Struvoria",
+    contact: "Skontaktuj się ze mną",
+    heroCaption: "Broszura produktowa i reklama na Instagram",
+    heroAdAlt: "Czerwono-czarna reklama membrany dachowej FLUX",
+    heroBrochureAlt: "Broszura Struvoria z porównaniem trzech membran dachowych",
     selectedTitle: "Wybrane realizacje",
-    selectedDescription:
-      "Kilka projektów, które najlepiej pokazują mój sposób myślenia o marce, reklamie i komunikacji wizualnej.",
     aboutLabel: "O mnie",
-    aboutTitle: "Projektuję po to, żeby komunikat był zauważony i zrozumiany.",
+    aboutTitle: "Cześć, jestem Julia.",
     aboutText:
-      "Z wykształcenia jestem grafikiem komputerowym. Mam doświadczenie w grafice reklamowej i prowadzeniu firmowych social mediów, a obecnie rozwijam również własną działalność jako ilustratorka 2D. Lubię projekty, w których estetyka pracuje razem z funkjonalnością.",
+      "Z wykształcenia jestem graficzką komputerową. Pracowałam przy grafice reklamowej i prowadziłam firmowe social media, a dziś rozwijam też własną działalność jako ilustratorka 2D.",
+    approach: "Lubię zaczynać od pytania, co odbiorca ma zauważyć jako pierwsze. Potem dobieram kolor, ilustrację i układ tak, żeby tę informację dało się szybko znaleźć i zrozumieć.",
     toolsLabel: "Narzędzia",
     tools: [
       "Photoshop",
@@ -45,7 +47,7 @@ const TEXT = {
     contactLabel: "Kontakt",
     contactTitle: "Porozmawiajmy.",
     contactText:
-      "Szukasz grafika do zespołu albo chcesz porozmawiać o współpracy? Najszybciej znajdziesz mnie mailowo lub na LinkedIn.",
+      "Szukasz graficzki do zespołu albo potrzebujesz projektu opakowania, materiałów reklamowych lub ilustracji? Napisz do mnie lub odezwij się na LinkedIn.",
     emailButton: "Napisz e-mail",
     linkedinButton: "LinkedIn",
     footer: "Portfolio Julia Koszczoł",
@@ -59,21 +61,21 @@ const TEXT = {
     navAbout: "About",
     navContact: "Contact",
     allProjects: "All projects",
-    kicker: "Advertising design · branding · social media",
-    heroLineOne: "Creative solutions,",
-    heroLineTwo: "made with purpose.",
+    heroLeadIn: "I design packaging",
+    heroAccent: "and advertising.",
     heroLead:
-      "I design visual materials for brands, combining advertising thinking with an illustrative sense of color and composition.",
-    viewProjects: "View projects",
-    contact: "Contact",
-    selectedLabel: "Portfolio",
+      "I bring illustration, typography and layout together in labels, product brochures and social media graphics.",
+    viewStruvoria: "Explore the Struvoria project",
+    contact: "Get in touch",
+    heroCaption: "Product brochure and Instagram ad",
+    heroAdAlt: "Red and black ad for FLUX roofing membrane",
+    heroBrochureAlt: "Struvoria brochure comparing three roofing membranes",
     selectedTitle: "Selected work",
-    selectedDescription:
-      "A selection of projects that best show how I approach brands, advertising and visual communication.",
     aboutLabel: "About",
-    aboutTitle: "I design so the message gets noticed and understood.",
+    aboutTitle: "Hi, I’m Julia.",
     aboutText:
-      "I am a trained graphic designer with experience in advertising design and managing company social media. I also develop my own work as a 2D illustrator. I enjoy projects where aesthetics support function rather than compete with it.",
+      "I’m a trained graphic designer. I’ve worked on advertising graphics and managed company social media, and I’m also building my own practice as a 2D illustrator.",
+    approach: "I like to start by asking what the audience should notice first. Then I use color, illustration and layout to make that information easy to find and understand.",
     toolsLabel: "Tools",
     tools: [
       "Photoshop",
@@ -90,7 +92,7 @@ const TEXT = {
     contactLabel: "Contact",
     contactTitle: "Let’s talk.",
     contactText:
-      "Looking for a graphic designer to join your team or want to discuss a project? Email and LinkedIn are the quickest ways to reach me.",
+      "Looking for a designer to join your team or need help with packaging, advertising or illustration? Get in touch by email or on LinkedIn.",
     emailButton: "Email me",
     linkedinButton: "LinkedIn",
     footer: "Portfolio Julia Koszczoł",
@@ -108,8 +110,8 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#f4f4f1] px-3 py-3 text-slate-900 sm:px-5 sm:py-5">
-      <div className="mx-auto max-w-[1320px] overflow-hidden rounded-[1.5rem] border border-black/[0.06] bg-white shadow-sm sm:rounded-[2rem]">
-        <header className="sticky top-0 z-50 border-b border-black/[0.07] bg-white/90 backdrop-blur-xl">
+      <div className="mx-auto max-w-[1320px] rounded-[1.5rem] border border-black/[0.06] bg-[#fdfcf9] shadow-sm sm:rounded-[2rem]">
+        <header className="sticky top-0 z-50 rounded-t-[1.5rem] border-b sm:rounded-t-[2rem] border-black/[0.07] bg-white/90 backdrop-blur-xl">
           <div className="flex h-16 items-center justify-between px-5 sm:px-8 lg:px-10">
             <a href="#top" className="group min-w-0">
               <span className="block truncate text-sm font-bold tracking-tight text-black sm:text-base">
@@ -120,7 +122,7 @@ export default function Home() {
               </span>
             </a>
 
-            <nav className="flex items-center gap-4 sm:gap-6">
+            <nav className="flex shrink-0 items-center gap-3 sm:gap-6">
               <a
                 href="#projekty"
                 className="text-sm font-medium text-slate-700 transition hover:text-[#006970]"
@@ -135,7 +137,7 @@ export default function Home() {
               </a>
               <a
                 href="#kontakt"
-                className="hidden text-sm font-medium text-slate-700 transition hover:text-[#006970] md:block"
+                className="text-sm font-medium text-slate-700 transition hover:text-[#006970]"
               >
                 {t.navContact}
               </a>
@@ -148,8 +150,8 @@ export default function Home() {
               <button
                 type="button"
                 onClick={toggleLang}
-                className="rounded-full border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#006970] hover:text-[#006970]"
-                aria-label="Toggle language"
+                className="min-h-11 rounded-full border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#006970] hover:text-[#006970]"
+                aria-label={lang === "pl" ? "Switch to English" : "Przełącz na polski"}
               >
                 {lang.toUpperCase()}
               </button>
@@ -158,115 +160,98 @@ export default function Home() {
         </header>
 
         <div id="top" className="px-5 sm:px-8 lg:px-10">
-          <section className="grid min-h-[500px] gap-10 py-14 sm:min-h-[560px] sm:py-16 lg:grid-cols-[minmax(0,780px)_280px] lg:items-start lg:gap-14 lg:py-20 xl:grid-cols-[minmax(0,820px)_320px] xl:gap-16">
-            <div>
-              <p className={labelClass}>{t.kicker}</p>
-
-              <h1 className="mt-5 max-w-[820px] text-[clamp(2.6rem,7vw,6.5rem)] font-black leading-[0.9] tracking-[-0.065em] text-black">
-                {t.heroLineOne}
-                <br />
-                <span className="italic text-[#006970]">{t.heroLineTwo}</span>
+          <section aria-labelledby="home-title" className="grid gap-5 pb-12 pt-7 sm:gap-8 sm:py-12 md:grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] md:items-center lg:gap-12 lg:py-16">
+            <div className="min-w-0">
+              <h1 id="home-title" className="max-w-[16ch] text-[clamp(2.1rem,6.8vw,4rem)] font-black leading-[0.98] tracking-[-0.06em] text-black md:text-[clamp(2.1rem,4.9vw,5.25rem)] lg:max-w-[13ch] lg:text-[clamp(2.8rem,5.2vw,5.25rem)]">
+                {t.heroLeadIn}{" "}
+                <span className="text-[#006970]">{t.heroAccent}</span>
               </h1>
-
-              <p className="mt-7 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              <p className="mt-4 max-w-[43ch] text-sm leading-6 text-slate-700 sm:mt-6 sm:text-base sm:leading-7">
                 {t.heroLead}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-7">
                 <a
-                  href="#projekty"
-                  className="inline-flex items-center gap-3 bg-black px-5 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition hover:bg-[#006970]"
+                  href="#struvoria"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1f2221] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006970] sm:px-5"
                 >
-                  {t.viewProjects}
-                  <ArrowDown size={15} />
+                  <span className="text-sm">{t.viewStruvoria}</span>
+                  <ArrowDownRight aria-hidden="true" size={16} className="shrink-0" />
                 </a>
-
-                <a
-                  href={`mailto:${t.email}`}
-                  className="inline-flex items-center gap-3 border border-black/15 px-5 py-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-900 transition hover:border-[#006970] hover:text-[#006970]"
-                >
+                <a href="#kontakt" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#006970] underline-offset-4 hover:underline">
                   {t.contact}
-                  <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
 
-            <aside className="hidden lg:block lg:pt-16 xl:pt-14">
-              <div className="relative aspect-[4/5] w-52 overflow-hidden rounded-2xl bg-slate-100 xl:w-56">
-                <Image
-                  src="/prof.png"
-                  alt={t.name}
-                  fill
-                  sizes="224px"
-                  className="object-cover"
-                  priority
-                />
+            <figure className="min-w-0">
+              <div className="home-hero-art relative isolate aspect-[7/5] overflow-hidden rounded-2xl sm:rounded-[2rem]">
+                <div className="home-hero-ad absolute left-[7%] top-[15%] z-10 h-[72%] w-[49%] -rotate-[8deg]">
+                  <Image
+                    src={projectImage("/FluxStruvoria.png", "cover")}
+                    alt={t.heroAdAlt}
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 25vw, 46vw"
+                    className="rounded-sm object-contain"
+                  />
+                </div>
+                <div className="home-hero-brochure absolute right-[10%] top-[7%] z-20 h-[86%] w-[42%] rotate-[7deg]">
+                  <Image
+                    src={projectImage("/StruvoriaBroszurka.png", "preview")}
+                    alt={t.heroBrochureAlt}
+                    fill
+                    sizes="(min-width: 768px) 22vw, 39vw"
+                    className="rounded-sm object-contain"
+                  />
+                </div>
               </div>
-
-              <div className="mt-5">
-                <p className="text-xl font-bold tracking-tight text-black">
-                  {t.name}
-                </p>
-                <p className="mt-1 text-sm text-slate-500">{t.role}</p>
-              </div>
-
-              <div className="mt-5 space-y-3 text-sm text-slate-600">
-                <a
-                  href={`mailto:${t.email}`}
-                  className="flex items-center gap-3 transition hover:text-[#006970]"
-                >
-                  <Mail size={16} />
-                  <span className="break-all">{t.email}</span>
-                </a>
-
-                <a
-                  href={t.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-3 transition hover:text-[#006970]"
-                >
-                  <Linkedin size={16} />
-                  LinkedIn
-                </a>
-              </div>
-            </aside>
-          </section>
-
-          <section
-            id="projekty"
-            className="scroll-mt-20 border-t border-black/10 py-14 sm:py-16 lg:py-20"
-          >
-            <div className="mb-9 grid gap-4 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-              <div>
-                <p className={labelClass}>{t.selectedLabel}</p>
-                <h2 className="mt-3 text-4xl font-black tracking-[-0.04em] text-black sm:text-5xl">
-                  {t.selectedTitle}
-                </h2>
-              </div>
-              <p className="max-w-xl text-sm leading-7 text-slate-600 sm:text-base lg:justify-self-end">
-                {t.selectedDescription}
-              </p>
-            </div>
-
-            <HomeLatestProjects />
+              <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-0.5 text-sm">
+                <strong className="text-black">Struvoria | FLUX</strong>
+                <span className="text-slate-600">{t.heroCaption}</span>
+              </figcaption>
+            </figure>
           </section>
 
           <section
             id="o-mnie"
-            className="scroll-mt-20 border-t border-black/10 py-14 sm:py-16 lg:py-20"
+            aria-labelledby="about-title"
+            className="scroll-mt-24 border-t border-black/10 py-12 sm:py-16 lg:py-20"
           >
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-              <div>
+            <div className="grid items-start gap-x-8 gap-y-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-16">
+              <div className="md:col-start-2">
                 <p className={labelClass}>{t.aboutLabel}</p>
-                <h2 className="mt-4 max-w-xl text-3xl font-black leading-tight tracking-[-0.04em] text-black sm:text-5xl">
+                <h2 id="about-title" className="mt-3 text-4xl font-black leading-tight tracking-[-0.045em] text-black sm:text-5xl">
                   {t.aboutTitle}
                 </h2>
               </div>
 
-              <div>
-                <p className="max-w-2xl text-base leading-8 text-slate-700 sm:text-lg sm:leading-9">
+              <figure className="w-full max-w-[19rem] md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-[23rem]">
+                <Image
+                  src="/portfolio-media/portrait.webp"
+                  alt={t.name}
+                  width={480}
+                  height={600}
+                  sizes="(min-width: 768px) 368px, (min-width: 400px) 304px, 85vw"
+                  className="h-auto w-full rounded-2xl sm:rounded-[2rem]"
+                />
+                <figcaption className="mt-3">
+                  <p className="font-bold text-black">{t.name}</p>
+                  <p className="text-sm text-slate-600">{t.role}</p>
+                </figcaption>
+              </figure>
+
+              <div className="min-w-0 md:col-start-2">
+                <p className="max-w-[57ch] text-base leading-7 text-slate-800 sm:text-lg sm:leading-8">
                   {t.aboutText}
                 </p>
+                <p className="mt-4 max-w-[57ch] text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
+                  {t.approach}
+                </p>
+                <a href="#kontakt" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#006970] underline-offset-4 hover:underline">
+                  {t.contact}
+                  <ArrowDownRight aria-hidden="true" size={16} />
+                </a>
 
                 <div className="mt-9 grid gap-7 sm:grid-cols-2">
                   <div>
@@ -302,13 +287,24 @@ export default function Home() {
           </section>
 
           <section
+            id="projekty"
+            aria-labelledby="work-title"
+            className="scroll-mt-24 border-t border-black/10 py-12 sm:py-16 lg:py-20"
+          >
+            <h2 id="work-title" className="mb-7 text-4xl font-black tracking-[-0.04em] text-black sm:mb-10 sm:text-5xl">
+              {t.selectedTitle}
+            </h2>
+            <HomeLatestProjects />
+          </section>
+
+          <section
             id="kontakt"
             className="scroll-mt-20 border-t border-black/10 py-14 sm:py-16 lg:py-20"
           >
-            <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
               <div>
                 <p className={labelClass}>{t.contactLabel}</p>
-                <h2 className="mt-4 text-5xl font-black tracking-[-0.05em] text-black sm:text-7xl">
+                <h2 className="mt-4 break-words text-[clamp(2rem,7vw,3rem)] font-black tracking-[-0.05em] text-black sm:text-7xl">
                   {t.contactTitle}
                 </h2>
                 <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">

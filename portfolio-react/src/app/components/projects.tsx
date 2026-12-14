@@ -15,9 +15,11 @@ export type Project = {
   scopeEn?: string[];
 
   thumbnail?: string;
+  format?: { pl: string; en: string };
 
   tags: ProjectTag[];
   images: string[];
+  imageLabels?: Record<string, { pl: string; en: string }>;
 
   video?: string;
   link?: string;
@@ -67,10 +69,10 @@ export const PROJECTS: Project[] = [
   titleEn: "Struvoria | FLUX",
 
   description:
-    "Autorski projekt materiałów reklamowych dla fikcyjnej marki Struvoria, obejmujący broszurę produktową oraz post promocyjny na Instagram. Projekt powstał pierwotnie jako zadanie rekrutacyjne, a następnie został zaadaptowany do portfolio poprzez opracowanie nowego brandingu i wizualizacji produktów. Celem było stworzenie spójnej, nowoczesnej komunikacji wizualnej dla branży budowlanej. Przedstawione parametry produktów mają charakter poglądowy.",
+    "Autorski projekt materiałów reklamowych dla fikcyjnej marki Struvoria, obejmujący broszurę produktową oraz post promocyjny na Instagram. Projekt powstał pierwotnie jako zadanie rekrutacyjne, a następnie został zaadaptowany do portfolio poprzez opracowanie nowego brandingu i wizualizacji produktów. Celem było stworzenie spójnej, nowoczesnej komunikacji wizualnej dla branży budowlanej. Przedstawione parametry produktów mają charakter poglądowy.\n\nBroszura przenosi uwagę od zastosowania membrany na dachu do porównania trzech wariantów. Na grafice do Instagrama duży kontrast między zdjęciem dachu a czerwonym polem porządkuje komunikat: najpierw nazwa produktu i obietnica ochrony, potem trzy najważniejsze właściwości.",
 
   descriptionEn:
-    "An original advertising design concept for the fictional brand Struvoria, featuring a product brochure and an Instagram promotional post. Originally created as a recruitment assignment, the project was later adapted for portfolio presentation with new branding and product visualizations. The goal was to develop cohesive, modern visual communication for the construction industry. Product specifications are illustrative only.",
+    "An original advertising design concept for the fictional brand Struvoria, featuring a product brochure and an Instagram promotional post. Originally created as a recruitment assignment, the project was later adapted for portfolio presentation with new branding and product visualizations. The goal was to develop cohesive, modern visual communication for the construction industry. Product specifications are illustrative only.\n\nThe brochure leads readers from seeing how the membrane is used on a roof to comparing three product variants. In the Instagram ad, the contrast between the roof photo and the red panel sets the reading order: product name and protection claim first, then three key features.",
 
   scope: [
     "Projekt broszury produktowej",
@@ -96,6 +98,7 @@ export const PROJECTS: Project[] = [
     "/StruvoriaBroszurka.png",
   ],
 
+  format: { pl: "Broszura i reklama społecznościowa", en: "Brochure and social ad" },
   tags: ["branding"],
   caseStudy: false,
 },
@@ -136,14 +139,15 @@ export const PROJECTS: Project[] = [
   {
     id: 11,
     slug: "powercharge",
+    format: { pl: "Reklama produktowa", en: "Product advertising" },
     title: "PowerCharge",
     titleEn: "PowerCharge",
 
     description:
-      "Koncepcja identyfikacji wizualnej dla marki związanej z ładowaniem pojazdów elektrycznych. Projekt miał przedstawić ofertę firmy w czytelny i nowoczesny sposób, zachowując techniczny charakter branży.",
+      "Koncepcja identyfikacji wizualnej dla marki związanej z ładowaniem pojazdów elektrycznych. W reklamie ładowarki AC i DC mają osobne nagłówki i ikony. Dzięki temu odbiorca może szybko odróżnić urządzenia do użytku domowego i firmowego od rozwiązań dla tras i przestrzeni publicznych.",
 
     descriptionEn:
-      "A visual identity concept for a brand focused on electric vehicle charging solutions. The project presents the company’s offer in a clear and modern way while maintaining the technical character of the industry.",
+      "A visual identity concept for a brand focused on electric vehicle charging solutions. The ad uses separate headings and icons for AC and DC charging, so readers can quickly identify which solution suits home and business use or public routes.",
 
     scope: [
       "Koncepcja identyfikacji wizualnej",
@@ -168,6 +172,7 @@ export const PROJECTS: Project[] = [
   {
     id: 10,
     slug: "nexfuel",
+    format: { pl: "Animacja reklamowa", en: "Advertising animation" },
     title: "NexFuel",
     titleEn: "NexFuel",
 
@@ -201,6 +206,7 @@ export const PROJECTS: Project[] = [
   {
     id: 9,
     slug: "mollerspa",
+    format: { pl: "Opakowania i wizualizacje", en: "Packaging and mockups" },
     title: "MollerSpa",
     titleEn: "MollerSpa",
 
@@ -342,14 +348,15 @@ export const PROJECTS: Project[] = [
   {
     id: 5,
     slug: "fluo",
+    format: { pl: "Etykiety i spot reklamowy", en: "Labels and video ad" },
     title: "Napoje Fluo",
     titleEn: "Fluo Drinks",
 
     description:
-      "Spot reklamowy wykonany w Canvie. Projekt obejmował etykietę produktu oraz krótką animację promującą nowy smak napoju.",
+      "Projekt Fluo obejmuje etykiety, planszę prezentacyjną i grafikę reklamową. Krótki spot promujący nowy smak powstał w Canvie.",
 
     descriptionEn:
-      "A short advertisement created in Canva. The project included a product label and an animation promoting a new drink flavor.",
+      "The Fluo project includes labels, presentation artwork and a lifestyle ad. A short Canva video promotes a new flavor.",
 
     scope: [
       "Projekt etykiety",
@@ -365,16 +372,23 @@ export const PROJECTS: Project[] = [
       "Color palette selection",
     ],
 
+    thumbnail: "/FluoMark.png",
     video: "/FluoMP4.mp4",
-    link: "https://portfolio-preview-skierka.netlify.app/projects/fluodrinks",
 
     tags: ["branding"],
 
     images: [
-      "/party-blue-berries.png",
+      "/FluoMark.png",
+      "/FluoDrink.png",
       "/refreshing-cytrus.png",
       "/juicy-peaches.png",
     ],
+    imageLabels: {
+      "/FluoMark.png": { pl: "Plansza prezentacyjna trzech smaków", en: "Presentation artwork for all three flavors" },
+      "/FluoDrink.png": { pl: "Grafika reklamowa Fluo na plaży", en: "Fluo lifestyle ad at the beach" },
+      "/refreshing-cytrus.png": { pl: "Puszka cytrusowa", en: "Citrus can" },
+      "/juicy-peaches.png": { pl: "Puszka brzoskwiniowa", en: "Peach can" },
+    },
 
     caseStudy: true,
   },
@@ -414,6 +428,7 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     slug: "districtheatingnetwork",
+    format: { pl: "Ilustracja izometryczna", en: "Isometric illustration" },
     title: "Sieć Ciepłownicza",
     titleEn: "District Heating Network",
 

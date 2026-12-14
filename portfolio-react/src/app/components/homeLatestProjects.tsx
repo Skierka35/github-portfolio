@@ -11,9 +11,9 @@ import { getProjectContent, projectCategory, ProjectCover, projectImage } from "
 
 const featured = [
   {
-    slug: "StruvoriaFlux",
-    pl: "W broszurze najpierw pokazuję, gdzie stosuje się membranę, a potem zestawiam trzy warianty, żeby ułatwić ich porównanie. Reklama na Instagramie sprowadza ten komunikat do jednej obietnicy i trzech korzyści.",
-    en: "The brochure shows where the membrane is used, then lays out three variants for comparison. The Instagram ad condenses the same message into one promise and three benefits.",
+    slug: "struvoria",
+    pl: "W broszurze najpierw pokazuję, gdzie stosuje się membranę, a potem zestawiam dwie membrany i taśmę, żeby ułatwić ich porównanie. Reklama na Instagramie sprowadza ten komunikat do jednej obietnicy i trzech korzyści.",
+    en: "The brochure shows where the membrane is used, then sets two membranes and a tape side by side. The Instagram ad condenses the same message into one promise and three benefits.",
   },
   {
     slug: "mollerspa",
@@ -37,13 +37,13 @@ export default function HomeLatestProjects() {
     ? {
         all: "Zobacz wszystkie projekty",
         open: "Zobacz realizację",
-        struvoria: "Obejrzyj broszurę i reklamę",
+        struvoria: "Zobacz case study",
         contact: "Porozmawiajmy o współpracy",
       }
     : {
         all: "View all projects",
         open: "View project",
-        struvoria: "View the brochure and ad",
+        struvoria: "Read the case study",
         contact: "Let’s talk about working together",
       };
 
@@ -52,7 +52,7 @@ export default function HomeLatestProjects() {
       <div className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10">
         {featured.map(({ project, pl, en }) => {
           const { title } = getProjectContent(project, lang);
-          const isStruvoria = project.slug === "StruvoriaFlux";
+          const isStruvoria = project.slug === "struvoria";
           return (
             <article
               key={project.slug}
@@ -87,14 +87,13 @@ export default function HomeLatestProjects() {
                 <p className="mt-2 max-w-[50ch] text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">{lang === "pl" ? pl : en}</p>
                 {isStruvoria && (
                   <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
+                    <Link
+                      href={`/projects/${project.slug}`}
                       className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1f2221] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006970]"
                     >
                       {t.struvoria}
                       <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
-                    </button>
+                    </Link>
                     <a href="#kontakt" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#006970] underline-offset-4 hover:underline">
                       {t.contact}
                     </a>

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import HomeLatestProjects from "./components/homeLatestProjects";
 import { useLang } from "./components/languageProvider";
 import { projectImage } from "./components/projectMedia";
@@ -24,7 +24,7 @@ const TEXT = {
     contact: "Skontaktuj się ze mną",
     heroCaption: "Broszura produktowa i reklama na Instagram",
     heroAdAlt: "Czerwono-czarna reklama membrany dachowej FLUX",
-    heroBrochureAlt: "Broszura Struvoria z porównaniem trzech membran dachowych",
+    heroBrochureAlt: "Broszura Struvoria z porównaniem dwóch membran i taśmy",
     selectedTitle: "Wybrane realizacje",
     aboutLabel: "O mnie",
     aboutTitle: "Cześć, jestem Julia.",
@@ -69,7 +69,7 @@ const TEXT = {
     contact: "Get in touch",
     heroCaption: "Product brochure and Instagram ad",
     heroAdAlt: "Red and black ad for FLUX roofing membrane",
-    heroBrochureAlt: "Struvoria brochure comparing three roofing membranes",
+    heroBrochureAlt: "Struvoria brochure comparing two roofing membranes and tape",
     selectedTitle: "Selected work",
     aboutLabel: "About",
     aboutTitle: "Hi, I’m Julia.",
@@ -171,13 +171,13 @@ export default function Home() {
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-7">
-                <a
-                  href="#struvoria"
+                <Link
+                  href="/projects/struvoria"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1f2221] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006970] sm:px-5"
                 >
                   <span className="text-sm">{t.viewStruvoria}</span>
-                  <ArrowDownRight aria-hidden="true" size={16} className="shrink-0" />
-                </a>
+                  <ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
+                </Link>
                 <a href="#kontakt" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#006970] underline-offset-4 hover:underline">
                   {t.contact}
                 </a>

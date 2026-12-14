@@ -64,15 +64,15 @@ export const PROJECTS: Project[] = [
   
 {
   id: 13,
-  slug: "StruvoriaFlux",
+  slug: "struvoria",
   title: "Struvoria | FLUX",
   titleEn: "Struvoria | FLUX",
 
   description:
-    "Autorski projekt materiałów reklamowych dla fikcyjnej marki Struvoria, obejmujący broszurę produktową oraz post promocyjny na Instagram. Projekt powstał pierwotnie jako zadanie rekrutacyjne, a następnie został zaadaptowany do portfolio poprzez opracowanie nowego brandingu i wizualizacji produktów. Celem było stworzenie spójnej, nowoczesnej komunikacji wizualnej dla branży budowlanej. Przedstawione parametry produktów mają charakter poglądowy.\n\nBroszura przenosi uwagę od zastosowania membrany na dachu do porównania trzech wariantów. Na grafice do Instagrama duży kontrast między zdjęciem dachu a czerwonym polem porządkuje komunikat: najpierw nazwa produktu i obietnica ochrony, potem trzy najważniejsze właściwości.",
+    "Autorski projekt materiałów reklamowych dla fikcyjnej marki Struvoria, obejmujący broszurę produktową oraz post promocyjny na Instagram. Projekt powstał pierwotnie jako zadanie rekrutacyjne, a następnie został zaadaptowany do portfolio poprzez opracowanie nowego brandingu i wizualizacji produktów. Celem było stworzenie spójnej, nowoczesnej komunikacji wizualnej dla branży budowlanej. Przedstawione parametry produktów mają charakter poglądowy.\n\nBroszura przenosi uwagę od zastosowania membrany na dachu do porównania dwóch membran i taśmy. Na grafice do Instagrama duży kontrast między zdjęciem dachu a czerwonym polem porządkuje komunikat: najpierw nazwa produktu i obietnica ochrony, potem trzy najważniejsze właściwości.",
 
   descriptionEn:
-    "An original advertising design concept for the fictional brand Struvoria, featuring a product brochure and an Instagram promotional post. Originally created as a recruitment assignment, the project was later adapted for portfolio presentation with new branding and product visualizations. The goal was to develop cohesive, modern visual communication for the construction industry. Product specifications are illustrative only.\n\nThe brochure leads readers from seeing how the membrane is used on a roof to comparing three product variants. In the Instagram ad, the contrast between the roof photo and the red panel sets the reading order: product name and protection claim first, then three key features.",
+    "An original advertising design concept for the fictional brand Struvoria, featuring a product brochure and an Instagram promotional post. Originally created as a recruitment assignment, the project was later adapted for portfolio presentation with new branding and product visualizations. The goal was to develop cohesive, modern visual communication for the construction industry. Product specifications are illustrative only.\n\nThe brochure leads readers from seeing how the membrane is used on a roof to comparing two roofing membranes and tape. In the Instagram ad, the contrast between the roof photo and the red panel sets the reading order: product name and protection claim first, then three key features.",
 
   scope: [
     "Projekt broszury produktowej",
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
 
   format: { pl: "Broszura i reklama społecznościowa", en: "Brochure and social ad" },
   tags: ["branding"],
-  caseStudy: false,
+  caseStudy: true,
 },
 
   

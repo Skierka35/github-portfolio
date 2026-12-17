@@ -61,6 +61,31 @@ export const TAG_LABELS: Record<
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: 14,
+    slug: "donetto",
+    title: "Donetto | Beef House & Bistro",
+    description:
+      "Identyfikacja i materiały reklamowe dla lokalnego bistro z krótką kartą burgerów ze 100% wołowiny. Projekt obejmuje znak z bykiem, plakat menu i zdjęcie produktowe.",
+    descriptionEn:
+      "Visual identity and advertising materials for a neighborhood bistro with a short menu of 100% beef burgers. The project includes a bull logo, a menu poster and product photography.",
+    format: { pl: "Identyfikacja, menu i reklama", en: "Identity, menu and advertising" },
+    scope: ["Logotyp", "Projekt plakatu menu", "Zdjęcie produktowe"],
+    scopeEn: ["Logo", "Menu poster design", "Product photography"],
+    thumbnail: "/portfolio-media/donetto/donetto-burger.webp",
+    images: [
+      "/portfolio-media/donetto/donetto-burger.webp",
+      "/portfolio-media/donetto/donetto-menu.webp",
+      "/portfolio-media/donetto/donetto-logo.webp",
+    ],
+    imageLabels: {
+      "/portfolio-media/donetto/donetto-burger.webp": { pl: "Burger Donetto z frytkami i sosem", en: "Donetto burger with fries and sauce" },
+      "/portfolio-media/donetto/donetto-menu.webp": { pl: "Plakat menu Donetto", en: "Donetto menu poster" },
+      "/portfolio-media/donetto/donetto-logo.webp": { pl: "Logotyp Donetto z bykiem", en: "Donetto bull logo" },
+    },
+    tags: ["branding"],
+    caseStudy: true,
+  },
   
 {
   id: 13,

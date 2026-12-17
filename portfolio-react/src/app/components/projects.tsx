@@ -22,6 +22,7 @@ export type Project = {
   imageLabels?: Record<string, { pl: string; en: string }>;
 
   video?: string;
+  videoAspect?: "portrait" | "landscape";
   link?: string;
 
   featured?: boolean;
@@ -236,16 +237,17 @@ export const PROJECTS: Project[] = [
     titleEn: "MollerSpa",
 
     description:
-      "Projekt wizualny marki kosmetyków premium. Marka MollerSpa zawiera szereg produktów zapachowych i produktów do pielęgnacji ciała.",
+      "Projekt wizualny marki kosmetyków i zapachów premium. Obejmuje opakowania, wizualizację zestawu prezentowego i świąteczną kampanię z banerem w formacie szerokim oraz mobilnym.",
 
     descriptionEn:
-      "Visual design for a premium cosmetics brand. MollerSpa includes a range of fragranced body care products.",
+      "Visual design for a premium cosmetics and fragrance brand. It includes packaging, a gift set visual and a Christmas campaign with wide and mobile banners.",
 
     scope: [
       "Koncepcja marki",
       "Projekt opakowań",
       "Wizualizacje produktów",
       "Dobór kolorystyki",
+      "Materiały kampanii sezonowej",
     ],
 
     scopeEn: [
@@ -253,13 +255,23 @@ export const PROJECTS: Project[] = [
       "Packaging design",
       "Product visualizations",
       "Color palette selection",
+      "Seasonal campaign materials",
     ],
 
     images: [
       "/Mollerspa-1.png",
       "/Mollerspa-2.png",
       "/Mollerspa-3.png",
+      "/portfolio-media/visualizations/moller-gift.webp",
+      "/portfolio-media/visualizations/holiday-moller-mobile.webp",
+      "/portfolio-media/visualizations/holiday-moller-wide.webp",
     ],
+
+    imageLabels: {
+      "/portfolio-media/visualizations/moller-gift.webp": { pl: "Zestaw prezentowy Möller Spa – zdjęcie produktowe", en: "Möller Spa gift set – product image" },
+      "/portfolio-media/visualizations/holiday-moller-mobile.webp": { pl: "Baner prezentowy Möller Spa – wersja mobilna", en: "Möller Spa gift banner – mobile format" },
+      "/portfolio-media/visualizations/holiday-moller-wide.webp": { pl: "Baner prezentowy Möller Spa – szeroki format", en: "Möller Spa gift banner – wide format" },
+    },
 
     tags: ["branding"],
     caseStudy: false,
@@ -268,14 +280,15 @@ export const PROJECTS: Project[] = [
   {
     id: 8,
     slug: "glimmerstone",
+    format: { pl: "Wizualizacje i reklama produktowa", en: "Product visuals and advertising" },
     title: "Glimmerstone",
     titleEn: "Glimmerstone",
 
     description:
-      "Projekt wizualny marki obejmującej serię produktów codziennego użytku.",
+      "Projekt wizualny marki obejmującej linię Basic oraz zimowe produkty samochodowe. Galeria łączy wizualizacje opakowań, aranżacje produktowe, grafiki do social mediów i sezonowy baner sprzedażowy.",
 
     descriptionEn:
-      "A visual design for a brand offering a range of everyday products.",
+      "Visual design for the Basic range and winter car care products. The gallery combines packaging visuals, product settings, social media graphics and a seasonal sales banner.",
 
     scope: [
       "Koncepcja identyfikacji wizualnej",
@@ -295,7 +308,23 @@ export const PROJECTS: Project[] = [
       "/Glimmerstone1.png",
       "/Glimmerstone2.png",
       "/Glimmerstone3.png",
+      "/portfolio-media/visualizations/glimmerstone-lime.webp",
+      "/portfolio-media/visualizations/glimmerstone-winter-duo.webp",
+      "/portfolio-media/visualizations/holiday-deicer.webp",
+      "/portfolio-media/visualizations/winter-spray.webp",
+      "/portfolio-media/visualizations/winter-canister.webp",
     ],
+
+    imageLabels: {
+      "/Glimmerstone1.png": { pl: "Szampon Classic Clean – wizualizacja salonu", en: "Classic Clean shampoo – salon visual" },
+      "/Glimmerstone2.png": { pl: "Mydło Fresh Mango – grafika reklamowa", en: "Fresh Mango soap – advertising visual" },
+      "/Glimmerstone3.png": { pl: "Zimowy post reklamowy z produktami samochodowymi", en: "Winter social post with car care products" },
+      "/portfolio-media/visualizations/glimmerstone-lime.webp": { pl: "Wizualizacja płynu do naczyń w cytrusowej aranżacji", en: "Dishwashing liquid in a citrus-themed setting" },
+      "/portfolio-media/visualizations/glimmerstone-winter-duo.webp": { pl: "Odmrażacz i płyn do spryskiwaczy – aranżacja samochodowa", en: "De-icer and washer fluid in a car setting" },
+      "/portfolio-media/visualizations/holiday-deicer.webp": { pl: "Zimowy baner promocyjny Glimmerstone – odmrażacze", en: "Glimmerstone winter promotional banner – de-icers" },
+      "/portfolio-media/visualizations/winter-spray.webp": { pl: "Odmrażacz z kryształami lodu", en: "De-icer with ice crystals" },
+      "/portfolio-media/visualizations/winter-canister.webp": { pl: "Kanister na tle oszronionej szyby", en: "Canister against a frosted windscreen" },
+    },
 
     tags: ["branding"],
     caseStudy: false,

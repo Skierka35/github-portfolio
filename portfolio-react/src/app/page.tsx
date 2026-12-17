@@ -13,9 +13,9 @@ const TEXT = {
     name: "Julia Koszczoł",
     role: "Graphic Designer",
     navProjects: "Projekty",
+    navVisualizations: "Retusz i AI",
     navAbout: "O mnie",
     navContact: "Kontakt",
-    allProjects: "Wszystkie projekty",
     heroLeadIn: "Projektuję opakowania",
     heroAccent: "i grafikę reklamową.",
     heroLead:
@@ -43,7 +43,7 @@ const TEXT = {
       "AI",
     ],
     areasLabel: "Obszary",
-    areas: ["Branding", "Grafika reklamowa", "Social media", "DTP", "Ilustracja"],
+    areas: ["Branding", "Grafika reklamowa", "Social media", "DTP", "Ilustracja", "Retusz i wizualizacje AI"],
     contactLabel: "Kontakt",
     contactTitle: "Porozmawiajmy.",
     contactText:
@@ -58,9 +58,9 @@ const TEXT = {
     name: "Julia Koszczoł",
     role: "Graphic Designer",
     navProjects: "Projects",
+    navVisualizations: "Retouching & AI",
     navAbout: "About",
     navContact: "Contact",
-    allProjects: "All projects",
     heroLeadIn: "I design packaging",
     heroAccent: "and advertising.",
     heroLead:
@@ -88,7 +88,7 @@ const TEXT = {
       "AI",
     ],
     areasLabel: "Focus",
-    areas: ["Branding", "Advertising", "Social media", "DTP", "Illustration"],
+    areas: ["Branding", "Advertising", "Social media", "DTP", "Illustration", "Retouching & AI visualization"],
     contactLabel: "Contact",
     contactTitle: "Let’s talk.",
     contactText:
@@ -112,8 +112,8 @@ export default function Home() {
     <main className="min-h-screen bg-[#f4f4f1] px-3 py-3 text-slate-900 sm:px-5 sm:py-5">
       <div className="mx-auto max-w-[1320px] rounded-[1.5rem] border border-black/[0.06] bg-[#fdfcf9] shadow-sm sm:rounded-[2rem]">
         <header className="sticky top-0 z-50 rounded-t-[1.5rem] border-b sm:rounded-t-[2rem] border-black/[0.07] bg-white/90 backdrop-blur-xl">
-          <div className="flex h-16 items-center justify-between px-5 sm:px-8 lg:px-10">
-            <a href="#top" className="group min-w-0">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 md:flex md:h-16 lg:px-10">
+            <a href="#top" className="group min-w-0 py-2 md:py-0">
               <span className="block truncate text-sm font-bold tracking-tight text-black sm:text-base">
                 {t.name}
               </span>
@@ -122,16 +122,10 @@ export default function Home() {
               </span>
             </a>
 
-            <nav className="flex shrink-0 items-center gap-3 sm:gap-6">
-              <a
-                href="#projekty"
-                className="text-sm font-medium text-slate-700 transition hover:text-[#006970]"
-              >
-                {t.navProjects}
-              </a>
+            <nav className="col-span-2 row-start-2 flex min-w-0 items-center justify-between gap-2 pb-2 text-sm sm:gap-5 md:ml-auto md:flex-nowrap md:gap-5 md:pb-0">
               <a
                 href="#o-mnie"
-                className="hidden text-sm font-medium text-slate-700 transition hover:text-[#006970] sm:block"
+                className="whitespace-nowrap text-sm font-medium text-slate-700 transition hover:text-[#006970]"
               >
                 {t.navAbout}
               </a>
@@ -143,19 +137,25 @@ export default function Home() {
               </a>
               <Link
                 href="/projects"
-                className="hidden text-sm font-medium text-slate-700 transition hover:text-[#006970] lg:block"
+                className="whitespace-nowrap text-sm font-medium text-slate-700 transition hover:text-[#006970]"
               >
-                {t.allProjects}
+                {t.navProjects}
               </Link>
-              <button
+              <Link
+                href="/visualizations"
+                className="whitespace-nowrap text-sm font-medium text-slate-700 transition hover:text-[#006970]"
+              >
+                {t.navVisualizations}
+              </Link>
+            </nav>
+            <button
                 type="button"
                 onClick={toggleLang}
-                className="min-h-11 rounded-full border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#006970] hover:text-[#006970]"
+                className="col-start-2 row-start-1 my-1.5 min-h-11 rounded-full border border-black/10 px-3 py-2 text-xs font-bold transition hover:border-[#006970] hover:text-[#006970] md:my-0"
                 aria-label={lang === "pl" ? "Switch to English" : "Przełącz na polski"}
               >
                 {lang.toUpperCase()}
-              </button>
-            </nav>
+            </button>
           </div>
         </header>
 

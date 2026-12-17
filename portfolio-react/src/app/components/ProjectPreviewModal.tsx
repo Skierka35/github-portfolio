@@ -105,7 +105,9 @@ export default function ProjectPreviewModal({
                 preload="none"
                 poster={project.thumbnail ? projectImage(project.thumbnail, "preview") : undefined}
                 aria-label={title}
-                className="aspect-video max-h-[60dvh] w-full bg-black"
+                className={project.videoAspect === "portrait"
+                  ? "mx-auto block aspect-[9/16] max-h-[65dvh] w-full bg-black object-contain"
+                  : "aspect-video max-h-[60dvh] w-full bg-black"}
               />
             ) : image ? (
               <div

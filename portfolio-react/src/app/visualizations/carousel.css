@@ -1,0 +1,25 @@
+.visualization-carousel-image {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visualization-carousel-image {
+    transform: scale(1.075);
+  }
+
+  .visualization-carousel-image[data-active="true"] {
+    animation-name: visualization-carousel-zoom;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes visualization-carousel-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.075);
+  }
+}
